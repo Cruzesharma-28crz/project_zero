@@ -15,8 +15,12 @@ void AdaptiveController::setPreset(GraphicsPreset preset) {
         case GraphicsPreset::Balanced: presetCeiling_ = 0.82f; break;
         case GraphicsPreset::High:     presetCeiling_ = 1.00f; break;
     }
-    qualityScale_ = std::min(qualityScale_, presetCeiling_);
-    if (qualityScale_ < 0.35f) qualityScale_ = 0.35f;
+    if (!adaptiveEnabled_) {
+        qualityScale_ = presetCeiling_;
+    } else {
+        qualityScale_ = std::min(qualityScale_, presetCeiling_);
+        if (qualityScale_ < 0.35f) qualityScale_ = 0.35f;
+    }
 }
 
 void AdaptiveController::setAdaptiveEnabled(bool enabled) {
