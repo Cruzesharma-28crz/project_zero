@@ -36,3 +36,12 @@ Gamepad mappings vary by controller and driver. Keyboard and mouse are always av
 ## Notes
 
 This is an early playable prototype. The minimum hardware target is a design goal, not a verified benchmark across all machines. Actual performance depends on operating system, display resolution, drivers and background applications. Start with the Performance preset if needed.
+
+
+## C++ PACE prototype
+
+A separate C++17 prototype of the Project Zero Adaptive Computation Engine (PACE)
+is available in [`pace_prototype/`](pace_prototype/README.md) on the
+`pace-prototype-v0.1` branch. It experiments with distance/screen-size LOD,
+simulation tiers, adaptive frame-time budgeting and per-entity update scheduling.
+It does not replace or modify the existing Python/Pygame game.
