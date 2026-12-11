@@ -19,6 +19,13 @@ jobs:
         run: cmake --build build --config Release --parallel 2
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
+      - name: Upload PACE editor
+        uses: actions/upload-artifact@v4
+        with:
+          name: PACE-Editor-Windows-x64
+          path: build/Release/PACE.exe
+          if-no-files-found: error
+          retention-days: 14
 
   linux:
     runs-on: ubuntu-latest
