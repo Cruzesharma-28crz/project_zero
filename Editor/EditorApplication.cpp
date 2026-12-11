@@ -37,8 +37,9 @@ int EditorApplication::run() {
     projectPath_ = (fs::current_path() / "Projects" / projectName_).string();
 
     rlImGuiSetup(true);
+    ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_DockingEnable;
     while (!WindowShouldClose() && !quitRequested_) {
-        if (!ImGui::GetIO().WantCaptureMouse && IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
+        if (sceneHovered_ && IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
             DisableCursor();
             UpdateCamera(&camera_, CAMERA_FREE);
         } else {
@@ -100,7 +101,8 @@ void EditorApplication::drawEditorUI() {
     }
 
     ImGui::Begin("Scene View");
-    ImGui::TextDisabled("Right mouse: free camera | Scroll: camera movement");
+    sceneHovered_ = ImGui::IsWindowHovered(ImGuiHoveredFlags_RootAndChildWindows);
+    ImGui::TextDisabled("Right mouse: free camera");
     const ImVec2 available = ImGui::GetContentRegionAvail();
     if (available.x > 10.0f && available.y > 10.0f) {
         rlImGuiImageRenderTextureFit(&viewport_, true);
