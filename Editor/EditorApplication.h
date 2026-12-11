@@ -34,6 +34,7 @@ private:
     bool playing_ = false;
     bool paused_ = false;
     bool showProjectManager_ = true;
+    bool quitRequested_ = false;
     char newProjectName_[128] = "MyGame";
 };
 }
