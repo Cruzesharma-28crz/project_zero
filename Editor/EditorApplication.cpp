@@ -37,7 +37,7 @@ int EditorApplication::run() {
     projectPath_ = (fs::current_path() / "Projects" / projectName_).string();
 
     rlImGuiSetup(true);
-    while (!WindowShouldClose()) {
+    while (!WindowShouldClose() && !quitRequested_) {
         if (!ImGui::GetIO().WantCaptureMouse && IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
             DisableCursor();
             UpdateCamera(&camera_, CAMERA_FREE);
@@ -87,7 +87,7 @@ void EditorApplication::drawEditorUI() {
             if (ImGui::MenuItem("Save Scene", "Ctrl+S")) saveScene();
             if (ImGui::MenuItem("Load Scene")) loadScene();
             ImGui::Separator();
-            if (ImGui::MenuItem("Quit")) SetWindowShouldClose(true);
+            if (ImGui::MenuItem("Quit")) quitRequested_ = true;
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("Window")) {
