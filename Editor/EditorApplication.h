@@ -35,6 +35,7 @@ private:
     bool paused_ = false;
     bool showProjectManager_ = true;
     bool quitRequested_ = false;
+    bool sceneHovered_ = false;
     char newProjectName_[128] = "MyGame";
 };
 }
